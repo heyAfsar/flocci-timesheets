@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flocci Timesheets | Free Team Time Tracking, Approvals, Leave &amp; Payroll</title>
+  <meta name="description" content="Flocci Timesheets turns logged hours into auditable, approved records for reporting and payroll. Free core tracking and reporting-line approvals at any team size, plus leave management, statistical analytics, and two-way Workspaces sync.">
+  <link rel="canonical" href="https://heyafsar.github.io/flocci-timesheets/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flocci Timesheets | Time tracking with approval built in.">
+  <meta property="og:description" content="Free core time tracking, manager reporting-line approvals, leave management, payroll runs, and statistical forecasting with no per-seat fee.">
+  <meta property="og:url" content="https://heyafsar.github.io/flocci-timesheets/">
+  <meta property="og:image" content="https://heyafsar.github.io/flocci-timesheets/cover.png">
+  <meta property="og:site_name" content="Flocci Technologies">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flocci Timesheets | Auditable Time Tracking &amp; Payroll">
+  <meta name="twitter:description" content="The Harvest and Clockify alternative with reporting-line approvals, leave, payroll runs, and zero per-seat fees for core tracking.">
+  <meta name="twitter:image" content="https://heyafsar.github.io/flocci-timesheets/cover.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Flocci Technologies",
+        "url": "https://flocci.in"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Flocci Timesheets",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://timesheets.flocci.in",
+        "description": "Multi-tenant time tracking and workforce management with reporting-line approvals, leave management, payroll runs from approved hours, statistical analytics, and two-way Flocci Workspaces sync.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "url": "https://account.flocci.in/plans"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Flocci Technologies",
+          "url": "https://flocci.in"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Flocci Timesheets really free without per-seat fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Core time tracking, projects, tasks, reporting-line approvals, leave management, and payroll runs are free at any team size. Metered Flocci credits apply only to AI-narrated analytics briefings, with a 1,000-credit founder gift and 500 free monthly credits at account.flocci.in/plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does approval integrity work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every time entry follows a Draft, Pending, Approved, or Rejected lifecycle. Approved entries are locked from edits or deletion, and only Approved hours count in reports, analytics, and payroll payslip generation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I am a solo user?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One-person workspaces automatically activate solo self-managed mode so your entries and leave requests land directly as Approved. Inviting a second member restores the manager approval queue automatically."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-muted: #f3f1ec;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --border: #e5e2dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #ffffff !important; }
+    .btn-secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+    .hero { padding: 48px 0 32px; }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #115e59;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+    .lead { font-size: 1.15rem; color: var(--ink-muted); max-width: 720px; margin: 0 0 24px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .media-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 24px 0;
+    }
+    .media-frame img { display: block; width: 100%; height: auto; }
+    section { padding: 36px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.6rem; margin: 0 0 16px; letter-spacing: -0.01em; }
+    h3 { font-size: 1.12rem; margin: 20px 0 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .card h3 { margin-top: 0; }
+    .storyboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .before { background: #fef2f2; border-color: #fecaca; }
+    .after { background: #f0fdfa; border-color: #99f6e4; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.94rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://timesheets.flocci.in">Flocci Timesheets</a>
+      <nav class="nav-links">
+        <a href="#storyboard">A Day Inside</a>
+        <a href="#guide">Capabilities</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#compare">Compare</a>
+        <a href="https://account.flocci.in/plans">Plans (Free)</a>
+        <a class="btn btn-primary" href="https://timesheets.flocci.in">Open Timesheets</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <span class="badge">Harvest &amp; Clockify Alternative</span>
+      <h1>Time tracking with approval built in.</h1>
+      <p class="lead">Free core time tracking, reporting-line approvals, leave management, payroll runs from approved hours only, and statistical forecasting at any team size with zero per-seat fee.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://timesheets.flocci.in">Launch Flocci Timesheets</a>
+        <a class="btn btn-secondary" href="https://account.flocci.in/plans">Free Plan &amp; Credits</a>
+        <a class="btn btn-secondary" href="https://flocci.in">Explore Flocci Suite</a>
+      </div>
+      <div class="media-frame">
+        <img src="cover.png" alt="Flocci Timesheets cover banner">
+      </div>
+    </div>
+
+    <section id="storyboard">
+      <h2>A Day Inside Flocci Timesheets</h2>
+      <div class="storyboard">
+        <div class="card before">
+          <h3>Before: Unverified Logs &amp; Seat Tax</h3>
+          <p>Payroll is due Monday, and your time tracker charges per seat. Half the entries are unreviewed drafts, someone edited hours after billing, and finance is stuck reconciling leave emails against three spreadsheets.</p>
+        </div>
+        <div class="card after">
+          <h3>After: Approved Hours Drive Everything</h3>
+          <p>Team members run timers from Flocci Workspaces or Timesheets. Submissions route strictly to each member's reporting-line manager. Approved entries lock automatically, and payroll generates payslips solely from approved hours while AI briefings summarize trends and anomalies.</p>
+        </div>
+      </div>
+      <div class="media-frame">
+        <img src="hero.png" alt="Flocci Timesheets workspace showcase">
+      </div>
+    </section>
+
+    <section id="guide">
+      <h2>Customer-Facing Functional Guide</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Live Timer &amp; Manual Entry</h3>
+          <p>Single-timer-per-person start/stop flow and manual entries tagged to billable or non-billable projects and tasks.</p>
+        </div>
+        <div class="card">
+          <h3>Strict Approval Integrity</h3>
+          <p>Draft, Pending, Approved, and Rejected lifecycle. Approved entries are locked and are the sole basis for reports and payroll.</p>
+        </div>
+        <div class="card">
+          <h3>Reporting-Line Scoping</h3>
+          <p>Managers review and approve time and leave only for their direct reports, enforced at the data layer.</p>
+        </div>
+        <div class="card">
+          <h3>Solo Self-Managed Mode</h3>
+          <p>One-person workspaces bypass the approval queue automatically until a second team member joins.</p>
+        </div>
+        <div class="card">
+          <h3>Leave &amp; Payroll Runs</h3>
+          <p>Custom leave policies with accruals plus payroll runs that generate payslips strictly from approved hours and hourly rates.</p>
+        </div>
+        <div class="card">
+          <h3>Statistical Analytics Engine</h3>
+          <p>Linear regression trends, multi-model forecasting, severity-scored anomaly detection, and cost/ROI analysis.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem">
+      <h2>The Flocci Ecosystem Perspective</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Two-Way Workspaces Sync</h3>
+          <p>Connects <strong>Flocci Workspaces</strong> Kanban boards and cards to Timesheets projects and tasks, rolling tracked hours back onto cards automatically.</p>
+        </div>
+        <div class="card">
+          <h3>Flocci Graph &amp; Suite Context</h3>
+          <p>Links into the Flocci ecosystem via shared Identity, Payments, Intelligence, and two-way Workspaces sync, with approved own-work evidence available across the suite.</p>
+        </div>
+        <div class="card">
+          <h3>Flocci Intelligence</h3>
+          <p>Generates metered AI-narrated executive analytics briefings on top of the self-contained statistical forecasting engine.</p>
+        </div>
+        <div class="card">
+          <h3>Unified Account &amp; Plans</h3>
+          <p>Core tracking, approvals, leave, and payroll are free at any team size. Includes 1,000 starter credits and 500/mo free for AI briefings at <a href="https://account.flocci.in/plans">account.flocci.in/plans</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>Flocci Timesheets vs Harvest &amp; Clockify</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Flocci Timesheets</th>
+            <th>Harvest</th>
+            <th>Clockify</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Core Time Tracking &amp; Approvals</td>
+            <td>Free at any team size</td>
+            <td>Per-seat paid plans</td>
+            <td>Approvals gated to paid tiers</td>
+          </tr>
+          <tr>
+            <td>Reporting-Line Scoping</td>
+            <td>Data-layer managerId scoping</td>
+            <td>Basic project permissions</td>
+            <td>Paid admin/manager tiers</td>
+          </tr>
+          <tr>
+            <td>Approved-Only Payroll</td>
+            <td>Built-in payslips from approved hours</td>
+            <td>Manual export</td>
+            <td>No native payslips</td>
+          </tr>
+          <tr>
+            <td>Statistical Forecasting</td>
+            <td>Regression, forecast &amp; anomaly detection</td>
+            <td>Basic budget charts</td>
+            <td>Paid summary reports</td>
+          </tr>
+          <tr>
+            <td>Two-Way Workspaces Sync</td>
+            <td>Native board/card sync + hub timer</td>
+            <td>External integrations</td>
+            <td>Browser extension</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <h3>Do I have to pay per seat to add my team?</h3>
+      <p>No. Core time tracking, reporting-line approvals, leave management, and payroll runs are free at any team size with no per-seat fee.</p>
+      <h3>Can a manager approve entries for another department?</h3>
+      <p>No. Managers can only review time and leave for their direct reports, enforced at the data layer. Admins and Owners have organization-wide control.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Powered by Flocci</strong> | &copy; 2026 Flocci Technologies | <a href="https://flocci.in">flocci.in</a> | <a href="https://timesheets.flocci.in">timesheets.flocci.in</a></p>
+    </div>
+  </footer>
+</body>
+</html>

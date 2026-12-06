@@ -1,0 +1,25 @@
+# Flocci Timesheets
+
+> Time tracking with approval built in.
+
+Flocci Timesheets is a multi-tenant time-tracking, approval, leave, and payroll platform built by Flocci Technologies.
+
+## Key Links
+- Live App: https://timesheets.flocci.in
+- Documentation: https://heyafsar.github.io/flocci-timesheets/
+- Flocci Ecosystem: https://flocci.in
+- Plans & Pricing (Free to Start): https://account.flocci.in/plans
+
+## Core Capabilities
+- Free Core at Any Team Size: Zero per-seat fee for time tracking, projects, tasks, and reporting-line approvals.
+- Live Timer & Manual Entry: Single-timer-per-person start/stop flow and manual entry tagged to billable or non-billable projects and tasks.
+- Strict Approval Integrity: Draft -> Pending -> Approved / Rejected lifecycle. Approved entries are locked and are the sole basis for reports, analytics, and payroll.
+- Reporting-Line Enforcement: Managers only review time and leave for their direct reports, enforced at the data layer.
+- Solo Self-Managed Mode: One-person workspaces skip the approval queue automatically until a second member joins.
+- Leave & Payroll: Custom leave policies, manager-scoped leave approvals, and payroll runs generating payslips from approved hours.
+- Statistical Analytics: Linear regression trends, multi-model forecasting, anomaly detection, and cost/ROI analysis.
+
+## Ecosystem & Intelligence
+- Two-Way Workspaces Sync: Connects Flocci Workspaces Kanban boards and cards to Timesheets projects and tasks with automatic hour rollups.
+- Flocci Intelligence: Generates metered AI-narrated executive analytics briefings on top of the statistical engine.
+- Auth & Plans: Supports both local auth and Flocci SSO. Includes 1,000-credit founder gift and 500 free monthly credits for AI briefings.
